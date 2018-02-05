@@ -39,7 +39,7 @@ import static org.logline.LogLineConfigurationRegistry.*;
 
 * To crash the process
 ```java
-on("Finished phase A of processing trade data").exit(0);
+on("Done phase A processing of trade data").exit(0);
 ```
 
 * To dump all stack traces when failed to take a connection from pool. 
@@ -53,11 +53,11 @@ The stack trace is logged using the provided logger
 
 ```java
 Object event = new Object()
-on("foo").waitFor(event);
-on("bar").notifyOf(event);
+on("foo").waitFor(event); // "foo" is logged on thread A flow
+on("bar").notifyOf(event); // "bar" is logged on thread B flow
 ```
 
-* To run a runnable when logging "foo":
+* To run a given runnable when logging "foo":
 
 ```java
 on("foo").run(runnable)
