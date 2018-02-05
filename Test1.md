@@ -19,7 +19,7 @@ on("Fetching FB contacts").delayMillis(5000);
 You can also concatenate actions which is pretty cool, and lets you simulate even more interesting use cases:
 
 ```java
-on("Fetching FB contacts").delayMillis(60000).throw(new ConnectionTimeoutException());
+on("Fetching FB contacts").delayMillis(60000).throwException(new ConnectionTimeoutException());
 ```
 
 ## Getting Started
@@ -72,6 +72,31 @@ onStartWith("Unexpected").run(() -> {
         notifySupportOrQa();
 });
 ```
+
+## Configuration
+
+Logline supports different configuration of filters and actions. 
+
+A configuration is enabled and "registered" for use on creation, but can be managed separately from other configurations.
+
+```java
+LogLineConfiguration conf1 = new LogLineConfiguration("conf1");
+conf1.on("foo").throwException(new IllegalStateException());
+
+LogLineConfiguration conf2 = new LogLineConfiguration("conf2");
+conf2.onStartWith("bar").delayMillis(1000);
+conf2.disable(); // The configuration was enabled by default
+```
+
+A default configuration exist and can be managed similarly. To get it explicitly one can use
+
+```java
+LogLineConfigurationRegistry.getDefault()
+```
+
+## Notes
+
+
 
 
 
