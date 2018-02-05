@@ -96,12 +96,9 @@ LogLineConfigurationRegistry.getDefault()
 
 ## Notes
 
-
-
-
-
-For more information, please visit:
-* Why should you use logline 
-* Getting started
-* Limitations 
-* Backlog
+* Messages can be logged inside actions, but the filters will not be applied recursively
+* Actions are called only for messages with level higher than threshold
+* The order of actions is important - an action that throws an exception will lead to skipping further actions.
+* Log4j2 doesnt support the throw-exception action correctly. The thrown exception is wrapped with AppenderLoggingException
+* Time penalty - highly depends on the configured filters and actions.
+* Support Java 6 and up
