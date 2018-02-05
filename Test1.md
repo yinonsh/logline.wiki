@@ -58,10 +58,10 @@ on("foo").waitFor(event); // "foo" is logged on thread A flow
 on("bar").notifyOf(event); // "bar" is logged on thread B flow
 ```
 
-* Running a given runnable when logging "foo":
+* Running a given runnable when logging message matches a given pattern:
 
 ```java
-on("foo").run(runnable);
+onMatch(pattern).run(runnable);
 ```
 
 * To take snapshot and email QA/Support whenever a log starts with "Unexpected":
@@ -72,6 +72,8 @@ onStartWith("Unexpected").run(() -> {
         notifySupportOrQa();
 });
 ```
+
+
 
 For more information, please visit:
 * Why should you use logline 
