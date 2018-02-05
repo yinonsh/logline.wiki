@@ -32,24 +32,25 @@ See [Getting Started](https://github.com/yinonsh/logline/wiki/Getting-Started)
 
 ## Usage
 
-For readabilty assume 
+For readability assume 
 ```java
 import static org.logline.LogLineConfigurationRegistry.*;
 ```
 
-* To crash the process
+* Crashing the process
+
 ```java
 on("Done phase A processing of trade data").exit(0);
 ```
 
-* To dump all stack traces when failed to take a connection from pool. 
+* Taking thread dump when failed to take a connection from pool 
 
 ```java
-on("Failed to acuire DB connection").threadDump(logger) 
+on("Failed to acquire DB connection").threadDump(logger) 
 ```
 The stack trace is logged using the provided logger
 
-* To sync between running threads, and have thread A wait for thread B to reach a point:
+* Syncing between running threads, and have thread A wait for thread B to reach a point:
 
 ```java
 Object event = new Object()
@@ -57,10 +58,19 @@ on("foo").waitFor(event); // "foo" is logged on thread A flow
 on("bar").notifyOf(event); // "bar" is logged on thread B flow
 ```
 
-* To run a given runnable when logging "foo":
+* Running a given runnable when logging "foo":
 
 ```java
-on("foo").run(runnable)
+on("foo").run(runnable);
+```
+
+* To take snapshot and email QA/Support whenever a log starts with "Unexpected":
+
+```java
+onStartWith("Unexpected").run(() -> {
+	takeSnapshot();
+        notifySupportOrQa();
+});
 ```
 
 For more information, please visit:
