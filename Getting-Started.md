@@ -8,7 +8,7 @@ Fork the repository, and then either import the maven project into your favorite
 
 By adding the logline appender to the ROOT logger (or other preferred logger). Supported frameworks are Logback and Log4j2.
 
-Example Logback configuration:
+#### Example Logback configuration:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -28,7 +28,7 @@ Example Logback configuration:
 </configuration>
 ```
 
-Example Log4j2 configuration:
+#### Example Log4j2 configuration:
 
 ```xml
 
