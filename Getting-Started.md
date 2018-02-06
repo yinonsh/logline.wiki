@@ -1,4 +1,4 @@
-Only 2 steps and you're ready to go:
+Only 2 steps and you're ready to go !
 
 ### Get the code
 
