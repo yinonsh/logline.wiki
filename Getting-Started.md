@@ -2,7 +2,7 @@ Only 2 steps and you're ready to go !
 
 ### Get the code
 
-Fork the repository, and then either import the maven project into your favorite IDE, or simply run 'mvn install' to create the jar.
+Fork the repository, and then either import the maven project into your favorite IDE, or simply run 'mvn install' to create the jar artifact.
 
 ### Configure logging framework 
 
